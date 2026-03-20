@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circle — Luxury Concierge & Travel</title>
+    <meta name="description" content="Circle Concierge — Bespoke luxury travel, exclusive event access, villa rentals, yacht charters, and lifestyle management worldwide.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'abyssal': '#112A52',
+                        'abyssal-light': '#1a3d6e',
+                        'abyssal-dark': '#0a1a33',
+                        'menthe': '#93E2D8',
+                        'menthe-light': '#b5ece5',
+                        'menthe-dark': '#6bc9bd',
+                        'albatre': '#F8F5F0',
+                        'albatre-warm': '#F0EDE6',
+                    },
+                    fontFamily: {
+                        'display': ['"Playfair Display"', 'Georgia', 'serif'],
+                        'body': ['"Montserrat"', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; color: #112A52; background: #F8F5F0; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F8F5F0; }
+        ::-webkit-scrollbar-thumb { background: #93E2D8; border-radius: 3px; }
+
+        /* Noise texture overlay */
+        .noise-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Hero parallax */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        .hero-section img.hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(17, 42, 82, 0.35) 0%,
+                rgba(17, 42, 82, 0.15) 40%,
+                rgba(17, 42, 82, 0.55) 80%,
+                rgba(17, 42, 82, 0.85) 100%
+            );
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5 { font-family: 'Playfair Display', Georgia, serif; }
+        .tracking-heading { letter-spacing: -0.03em; }
+        .body-text { line-height: 1.7; }
+
+        /* Card hover effects */
+        .card-lift {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(17, 42, 82, 0.12), 0 8px 16px rgba(17, 42, 82, 0.08);
+        }
+
+        /* Image zoom on hover */
+        .img-zoom { overflow: hidden; }
+        .img-zoom img {
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .img-zoom:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #93E2D8 0%, #6bc9bd 50%, #112A52 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Service card */
+        .service-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .service-card .service-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 30%, rgba(17, 42, 82, 0.85) 100%);
+            transition: opacity 0.4s ease;
+        }
+        .service-card:hover .service-overlay {
+            background: linear-gradient(180deg, transparent 10%, rgba(17, 42, 82, 0.92) 100%);
+        }
+
+        /* Destination card */
+        .dest-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .dest-card .dest-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(17, 42, 82, 0.8) 100%);
+            transition: opacity 0.4s ease;
+        }
+
+        /* Villa card */
+        .villa-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(17, 42, 82, 0.06), 0 1px 4px rgba(17, 42, 82, 0.04);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+            padding: 20px 0;
+        }
+        .navbar.scrolled {
+            background: rgba(248, 245, 240, 0.97);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(17, 42, 82, 0.08);
+            padding: 12px 0;
+        }
+        .navbar.scrolled .nav-link { color: #112A52; }
+        .navbar.scrolled .nav-logo { filter: none; }
+
+        .nav-link {
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            position: relative;
+            padding: 6px 0;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #93E2D8;
+            transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .nav-link:hover::after, .nav-link:focus-visible::after { width: 100%; }
+        .nav-link:active { opacity: 0.8; }
+
+        /* CTA Button */
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: #93E2D8;
+            color: #112A52;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            border-radius: 60px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.3s ease;
+            box-shadow: 0 4px 16px rgba(147, 226, 216, 0.25);
+            text-decoration: none;
+        }
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(147, 226, 216, 0.35);
+            background: #b5ece5;
+        }
+        .btn-cta:focus-visible {
+            outline: 2px solid #112A52;
+            outline-offset: 3px;
+        }
+        .btn-cta:active { transform: translateY(0); }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: transparent;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            border-radius: 60px;
+            border: 2px solid rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, background 0.3s ease;
+            text-decoration: none;
+        }
+        .btn-outline:hover {
+            transform: translateY(-2px);
+            border-color: #93E2D8;
+            background: rgba(147, 226, 216, 0.1);
+        }
+        .btn-outline:focus-visible {
+            outline: 2px solid #93E2D8;
+            outline-offset: 3px;
+        }
+
+        /* Reviews carousel */
+        .reviews-track {
+            display: flex;
+            gap: 24px;
+            animation: scroll-reviews 40s linear infinite;
+        }
+        .reviews-track:hover { animation-play-state: paused; }
+        @keyframes scroll-reviews {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .review-card {
+            min-width: 380px;
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(17, 42, 82, 0.05);
+        }
+
+        /* Section divider */
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #93E2D8, #6bc9bd);
+            border-radius: 2px;
+        }
+
+        /* WhatsApp floating button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 100;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+            text-decoration: none;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+        }
+        .whatsapp-float:active { transform: scale(0.95); }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 42, 82, 0.98);
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .mobile-menu.active { opacity: 1; pointer-events: auto; }
+        .mobile-menu a {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .mobile-menu a:hover { color: #93E2D8; }
+
+        /* Fade-in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Horizontal scroll for mobile */
+        .scroll-x {
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .scroll-x::-webkit-scrollbar { display: none; }
+        .scroll-x > * { scroll-snap-align: start; }
+
+        /* Transport card */
+        .transport-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            min-height: 320px;
+            cursor: pointer;
+        }
+        .transport-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .transport-card:hover img { transform: scale(1.05); }
+        .transport-card .transport-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 30%, rgba(17, 42, 82, 0.85) 100%);
+        }
+
+        /* Mega nav dropdown */
+        .nav-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: rgba(248, 245, 240, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 24px 32px;
+            min-width: 220px;
+            box-shadow: 0 20px 60px rgba(17, 42, 82, 0.12);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .nav-item:hover .nav-dropdown {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+        .nav-dropdown a {
+            display: block;
+            padding: 8px 0;
+            color: #112A52;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .nav-dropdown a:hover { color: #6bc9bd; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+            <a href="#" class="flex items-center">
+                <img src="Logo 2 Transp.png" alt="Circle" class="h-10 nav-logo" style="filter: brightness(0) invert(1);">
+            </a>
+
+            <div class="hidden lg:flex items-center gap-8">
+                <div class="nav-item relative">
+                    <a href="#services" class="nav-link">Services</a>
+                    <div class="nav-dropdown">
+                        <a href="#villas">Villas</a>
+                        <a href="#destinations">Destinations</a>
+                        <a href="#transport">Transportation</a>
+                        <a href="#yachts">Yachts</a>
+                    </div>
+                </div>
+                <a href="#destinations" class="nav-link">Destinations</a>
+                <a href="#villas" class="nav-link">Villas</a>
+                <a href="#events" class="nav-link">Events</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="https://wa.me/447488864818" target="_blank" class="btn-cta" style="padding: 10px 24px; font-size: 13px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Contact Us
+                </a>
+            </div>
+
+            <!-- Mobile burger -->
+            <button class="lg:hidden flex flex-col gap-1.5 p-2 z-70" id="burger" onclick="toggleMenu()" aria-label="Toggle menu">
+                <span class="block w-6 h-0.5 bg-white transition-transform burger-line" id="b1"></span>
+                <span class="block w-6 h-0.5 bg-white transition-opacity burger-line" id="b2"></span>
+                <span class="block w-6 h-0.5 bg-white transition-transform burger-line" id="b3"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#services" onclick="toggleMenu()">Services</a>
+        <a href="#destinations" onclick="toggleMenu()">Destinations</a>
+        <a href="#villas" onclick="toggleMenu()">Villas</a>
+        <a href="#events" onclick="toggleMenu()">Events</a>
+        <a href="#about" onclick="toggleMenu()">About</a>
+        <a href="https://wa.me/447488864818" class="btn-cta mt-8" style="font-size: 16px;" target="_blank">Contact Us</a>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <img src="images/MA-Cover-website-moblie-1-1.jpg" alt="Luxury travel destination" class="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="relative z-10 flex flex-col items-center justify-center min-h-screen text-center px-6 pt-20">
+            <div class="fade-in" style="transition-delay: 0.2s;">
+                <p class="font-body text-menthe text-sm tracking-[0.2em] uppercase mb-6 font-medium">Luxury Concierge & Travel</p>
+            </div>
+            <h1 class="fade-in text-white font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-heading leading-[1.1] max-w-4xl mb-8" style="transition-delay: 0.4s;">
+                Curated Luxury<br>
+                <span class="italic" style="color: #93E2D8;">Experiences</span><br>
+                Worldwide
+            </h1>
+            <p class="fade-in font-body text-white/80 text-base md:text-lg max-w-2xl mb-10 body-text font-light" style="transition-delay: 0.6s;">
+                Bespoke travel, exclusive event access, and lifestyle management. Tailored itineraries, VIP hospitality, and unforgettable moments await.
+            </p>
+            <div class="fade-in flex flex-col sm:flex-row gap-4" style="transition-delay: 0.8s;">
+                <a href="https://wa.me/447488864818" target="_blank" class="btn-cta">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Book Your Experience
+                </a>
+                <a href="#services" class="btn-outline">
+                    Explore Services
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-60">
+            <span class="font-body text-white text-xs tracking-[0.15em] uppercase">Scroll</span>
+            <div class="w-px h-8 bg-white/40 relative overflow-hidden">
+                <div class="w-full h-3 bg-menthe absolute top-0" style="animation: scrollDown 2s ease infinite;"></div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        @keyframes scrollDown {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(300%); }
+        }
+    </style>
+
+    <!-- REVIEWS SECTION -->
+    <section class="py-16 md:py-20 bg-albatre relative noise-bg overflow-hidden">
+        <div class="relative z-10">
+            <div class="text-center mb-12 px-6">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <span class="font-body text-abyssal font-semibold text-lg">5.0</span>
+                    <span class="font-body text-abyssal/60 text-sm">Trusted by our clients</span>
+                </div>
+            </div>
+            <div class="overflow-hidden">
+                <div class="reviews-track">
+                    <!-- Reviews - doubled for infinite scroll -->
+                    <div class="review-card flex-shrink-0">
+                        <div class="flex gap-1 mb-4">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <h4 class="font-display text-lg text-abyssal mb-2">"I stopped planning in advance"</h4>
+                        <p class="font-body text-sm text-abyssal/70 body-text mb-4">The team always has tickets available! Using them constantly for all occasions. Concerts, events... absolutely seamless service.</p>
+                        <p class="font-body text-xs text-abyssal/50 font-semibold uppercase tracking-wider">Evgeny</p>
+                    </div>
+
+                    <div class="review-card flex-shrink-0">
+                        <div class="flex gap-1 mb-4">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <h4 class="font-display text-lg text-abyssal mb-2">"Best Experience Ever"</h4>
+                        <p class="font-body text-sm text-abyssal/70 body-text mb-4">The team did an incredible job. They supported us from start to finish — every detail was meticulously handled.</p>
+                        <p class="font-body text-xs text-abyssal/50 font-semibold uppercase tracking-wider">Jason Dufrene</p>
+                    </div>
+
+                    <div class="review-card flex-shrink-0">
+                        <div class="flex gap-1 mb-4">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <h4 class="font-display text-lg text-abyssal mb-2">"Found impossible reservation"</h4>
+                        <p class="font-body text-sm text-abyssal/70 body-text mb-4">He was able to find us an impossible reservation. The restaurant was booked for the next two months and he got us a table the same week.</p>
+                        <p class="font-body text-xs text-abyssal/50 font-semibold uppercase tracking-wider">Shaneel Lalani</p>
+                    </div>
+
+                    <div class="review-card flex-shrink-0">
+                        <div class="flex gap-1 mb-4">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <h4 class="font-display text-lg text-abyssal mb-2">"UFC London — Amazing"</h4>
+                        <p class="font-body text-sm text-abyssal/70 body-text mb-4">Great UFC tickets last minute with an amazing experience. The whole process was effortless and the seats were incredible.</p>
+                        <p class="font-body text-xs text-abyssal/50 font-semibold uppercase tracking-wider">Suli</p>
+                    </div>
+
+                    <div class="review-card flex-shrink-0">
+                        <div class="flex gap-1 mb-4">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <h4 class="font-display text-lg text-abyssal mb-2">"Trusted from social media"</h4>
+                        <p class="font-body text-sm text-abyssal/70 body-text mb-4">I came across the team on social media and took a chance. They sent prior reviews and I purchased the ticket — everything was perfect.</p>
+                        <p class="font-body text-xs text-abyssal/50 font-semibold uppercase tracking-wider">Shaneel Lalani</p>
+                    </div>
+
+                    <!-- Duplicate for infinite scroll -->
+                    <div class="review-card flex-shrink-0">
+                        <div class="flex gap-1 mb-4">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <h4 class="font-display text-lg text-abyssal mb-2">"I stopped planning in advance"</h4>
+                        <p class="font-body text-sm text-abyssal/70 body-text mb-4">The team always has tickets available! Using them constantly for all occasions. Concerts, events... absolutely seamless service.</p>
+                        <p class="font-body text-xs text-abyssal/50 font-semibold uppercase tracking-wider">Evgeny</p>
+                    </div>
+                    <div class="review-card flex-shrink-0">
+                        <div class="flex gap-1 mb-4">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <h4 class="font-display text-lg text-abyssal mb-2">"Best Experience Ever"</h4>
+                        <p class="font-body text-sm text-abyssal/70 body-text mb-4">The team did an incredible job. They supported us from start to finish — every detail was meticulously handled.</p>
+                        <p class="font-body text-xs text-abyssal/50 font-semibold uppercase tracking-wider">Jason Dufrene</p>
+                    </div>
+                    <div class="review-card flex-shrink-0">
+                        <div class="flex gap-1 mb-4">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <h4 class="font-display text-lg text-abyssal mb-2">"Found impossible reservation"</h4>
+                        <p class="font-body text-sm text-abyssal/70 body-text mb-4">He was able to find us an impossible reservation. The restaurant was booked for the next two months and he got us a table the same week.</p>
+                        <p class="font-body text-xs text-abyssal/50 font-semibold uppercase tracking-wider">Shaneel Lalani</p>
+                    </div>
+                    <div class="review-card flex-shrink-0">
+                        <div class="flex gap-1 mb-4">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <h4 class="font-display text-lg text-abyssal mb-2">"UFC London — Amazing"</h4>
+                        <p class="font-body text-sm text-abyssal/70 body-text mb-4">Great UFC tickets last minute with an amazing experience. The whole process was effortless and the seats were incredible.</p>
+                        <p class="font-body text-xs text-abyssal/50 font-semibold uppercase tracking-wider">Suli</p>
+                    </div>
+                    <div class="review-card flex-shrink-0">
+                        <div class="flex gap-1 mb-4">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#93E2D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <h4 class="font-display text-lg text-abyssal mb-2">"Trusted from social media"</h4>
+                        <p class="font-body text-sm text-abyssal/70 body-text mb-4">I came across the team on social media and took a chance. They sent prior reviews and I purchased the ticket — everything was perfect.</p>
+                        <p class="font-body text-xs text-abyssal/50 font-semibold uppercase tracking-wider">Shaneel Lalani</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-20 md:py-28 bg-albatre relative noise-bg">
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <div class="section-divider mx-auto mb-6"></div>
+                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-abyssal tracking-heading mb-4">Handpicked Services</h2>
+                <p class="font-body text-abyssal/60 text-base md:text-lg max-w-2xl mx-auto body-text font-light">Discover our curated collection of luxury services tailored to your every need</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 fade-in">
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Luxury%20Travel" target="_blank" class="service-card card-lift img-zoom aspect-[3/4]">
+                    <img src="images/LUX-Travel-1.jpg" alt="Luxury Travel" class="w-full h-full object-cover">
+                    <div class="service-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="font-display text-white text-xl mb-1">Luxury Travel</h3>
+                        <p class="font-body text-white/60 text-xs uppercase tracking-wider">Bespoke Itineraries</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Lifestyle%20Management" target="_blank" class="service-card card-lift img-zoom aspect-[3/4]">
+                    <img src="images/Life-style-And-management-Nov-28-Cover-.jpg" alt="Lifestyle Management" class="w-full h-full object-cover">
+                    <div class="service-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="font-display text-white text-xl mb-1">Lifestyle</h3>
+                        <p class="font-body text-white/60 text-xs uppercase tracking-wider">Personal Management</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Restaurants%20and%20Nightlife" target="_blank" class="service-card card-lift img-zoom aspect-[3/4]">
+                    <img src="images/Resturant-and-NIghtlife-1-1.jpg" alt="Restaurants & Nightlife" class="w-full h-full object-cover">
+                    <div class="service-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="font-display text-white text-xl mb-1">Dining</h3>
+                        <p class="font-body text-white/60 text-xs uppercase tracking-wider">Restaurants & Nightlife</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Exclusive%20Access" target="_blank" class="service-card card-lift img-zoom aspect-[3/4]">
+                    <img src="images/Exclusive-Access-Nov-28-Cover-edited.jpg" alt="Exclusive Access" class="w-full h-full object-cover">
+                    <div class="service-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="font-display text-white text-xl mb-1">Exclusive Access</h3>
+                        <p class="font-body text-white/60 text-xs uppercase tracking-wider">VIP Events</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Private%20Events" target="_blank" class="service-card card-lift img-zoom aspect-[3/4]">
+                    <img src="images/509.jpg" alt="Private & Corporate Events" class="w-full h-full object-cover">
+                    <div class="service-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="font-display text-white text-xl mb-1">Events</h3>
+                        <p class="font-body text-white/60 text-xs uppercase tracking-wider">Private & Corporate</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- VILLAS SECTION -->
+    <section id="villas" class="py-20 md:py-28 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <div class="section-divider mx-auto mb-6"></div>
+                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-abyssal tracking-heading mb-4">Our Villas</h2>
+                <p class="font-body text-abyssal/60 text-base md:text-lg max-w-2xl mx-auto body-text font-light">Handpicked luxury villas across the world's most desirable destinations</p>
+            </div>
+
+            <!-- Marrakech Villas -->
+            <div class="mb-16 fade-in">
+                <div class="flex items-center gap-3 mb-8">
+                    <span class="text-2xl">🇲🇦</span>
+                    <h3 class="font-display text-2xl md:text-3xl text-abyssal">Marrakech</h3>
+                    <div class="flex-1 h-px bg-abyssal/10"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Villa%20Beverly%20Hills%20-%20Marrakech" target="_blank" class="villa-card card-lift group">
+                        <div class="img-zoom aspect-[4/3]">
+                            <img src="images/4-24-768x455.jpg" alt="Villa Beverly Hills" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <p class="font-body text-menthe-dark text-xs uppercase tracking-wider font-semibold mb-1">Marrakech</p>
+                            <h4 class="font-display text-lg text-abyssal group-hover:text-menthe-dark transition-colors duration-300">Villa Beverly Hills</h4>
+                            <p class="font-body text-abyssal/50 text-sm mt-2">Contact for pricing</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Villa%20One%20-%20Marrakech" target="_blank" class="villa-card card-lift group">
+                        <div class="img-zoom aspect-[4/3]">
+                            <img src="images/Garden-4-768x513.jpg" alt="Villa One" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <p class="font-body text-menthe-dark text-xs uppercase tracking-wider font-semibold mb-1">Marrakech</p>
+                            <h4 class="font-display text-lg text-abyssal group-hover:text-menthe-dark transition-colors duration-300">Villa One</h4>
+                            <p class="font-body text-abyssal/50 text-sm mt-2">Contact for pricing</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Villa%20Harmony%20-%20Marrakech" target="_blank" class="villa-card card-lift group">
+                        <div class="img-zoom aspect-[4/3]">
+                            <img src="images/Photo-3-768x512.jpg" alt="Villa Harmony" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <p class="font-body text-menthe-dark text-xs uppercase tracking-wider font-semibold mb-1">Marrakech</p>
+                            <h4 class="font-display text-lg text-abyssal group-hover:text-menthe-dark transition-colors duration-300">Villa Harmony</h4>
+                            <p class="font-body text-abyssal/50 text-sm mt-2">Contact for pricing</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Villa%20Anahita%20-%20Marrakech" target="_blank" class="villa-card card-lift group">
+                        <div class="img-zoom aspect-[4/3]">
+                            <img src="images/1-93-768x493.jpg" alt="Villa Anahita" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <p class="font-body text-menthe-dark text-xs uppercase tracking-wider font-semibold mb-1">Marrakech</p>
+                            <h4 class="font-display text-lg text-abyssal group-hover:text-menthe-dark transition-colors duration-300">Villa Anahita</h4>
+                            <p class="font-body text-abyssal/50 text-sm mt-2">Contact for pricing</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Villa%20Coco%20-%20Marrakech" target="_blank" class="villa-card card-lift group">
+                        <div class="img-zoom aspect-[4/3]">
+                            <img src="images/villa-moly.photo-13-768x432.jpg" alt="Villa Coco" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <p class="font-body text-menthe-dark text-xs uppercase tracking-wider font-semibold mb-1">Marrakech</p>
+                            <h4 class="font-display text-lg text-abyssal group-hover:text-menthe-dark transition-colors duration-300">Villa Coco</h4>
+                            <p class="font-body text-abyssal/50 text-sm mt-2">Contact for pricing</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Villa%20Jade%20-%20Marrakech" target="_blank" class="villa-card card-lift group">
+                        <div class="img-zoom aspect-[4/3]">
+                            <img src="images/villa-eleki.photo-13-768x432.jpg" alt="Villa Jade" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <p class="font-body text-menthe-dark text-xs uppercase tracking-wider font-semibold mb-1">Marrakech</p>
+                            <h4 class="font-display text-lg text-abyssal group-hover:text-menthe-dark transition-colors duration-300">Villa Jade</h4>
+                            <p class="font-body text-abyssal/50 text-sm mt-2">Contact for pricing</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Villa%20Thomazo%20-%20Marrakech" target="_blank" class="villa-card card-lift group">
+                        <div class="img-zoom aspect-[4/3]">
+                            <img src="images/Villa_Blue_Mykonos_209-768x512.jpg" alt="Villa Thomazo" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <p class="font-body text-menthe-dark text-xs uppercase tracking-wider font-semibold mb-1">Marrakech</p>
+                            <h4 class="font-display text-lg text-abyssal group-hover:text-menthe-dark transition-colors duration-300">Villa Thomazo</h4>
+                            <p class="font-body text-abyssal/50 text-sm mt-2">Contact for pricing</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Villa%20Ryma%20-%20Marrakech" target="_blank" class="villa-card card-lift group">
+                        <div class="img-zoom aspect-[4/3]">
+                            <img src="images/Villa-Virginia-1-Jashita.jpg" alt="Villa Ryma" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <p class="font-body text-menthe-dark text-xs uppercase tracking-wider font-semibold mb-1">Marrakech</p>
+                            <h4 class="font-display text-lg text-abyssal group-hover:text-menthe-dark transition-colors duration-300">Villa Ryma</h4>
+                            <p class="font-body text-abyssal/50 text-sm mt-2">Contact for pricing</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Monaco Villas -->
+            <div class="fade-in">
+                <div class="flex items-center gap-3 mb-8">
+                    <span class="text-2xl">🇲🇨</span>
+                    <h3 class="font-display text-2xl md:text-3xl text-abyssal">Monaco</h3>
+                    <div class="flex-1 h-px bg-abyssal/10"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Villa%20Carlita%20-%20Monaco" target="_blank" class="villa-card card-lift group">
+                        <div class="img-zoom aspect-[4/3]">
+                            <img src="images/luxury-hotel-service.jpg" alt="Villa Carlita" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <p class="font-body text-menthe-dark text-xs uppercase tracking-wider font-semibold mb-1">Monaco</p>
+                            <h4 class="font-display text-lg text-abyssal group-hover:text-menthe-dark transition-colors duration-300">Villa Carlita</h4>
+                            <p class="font-body text-abyssal/50 text-sm mt-2">Contact for pricing</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Villa%20Melissa%20-%20Monaco" target="_blank" class="villa-card card-lift group">
+                        <div class="img-zoom aspect-[4/3]">
+                            <img src="images/Villas-Rental.jpg" alt="Villa Melissa" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <p class="font-body text-menthe-dark text-xs uppercase tracking-wider font-semibold mb-1">Monaco</p>
+                            <h4 class="font-display text-lg text-abyssal group-hover:text-menthe-dark transition-colors duration-300">Villa Melissa</h4>
+                            <p class="font-body text-abyssal/50 text-sm mt-2">Contact for pricing</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Villa%20Melyne%20-%20Monaco" target="_blank" class="villa-card card-lift group">
+                        <div class="img-zoom aspect-[4/3]">
+                            <img src="images/hotel-1.jpg" alt="Villa Melyne" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <p class="font-body text-menthe-dark text-xs uppercase tracking-wider font-semibold mb-1">Monaco</p>
+                            <h4 class="font-display text-lg text-abyssal group-hover:text-menthe-dark transition-colors duration-300">Villa Melyne</h4>
+                            <p class="font-body text-abyssal/50 text-sm mt-2">Contact for pricing</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 fade-in">
+                <a href="https://wa.me/447488864818?text=I'm%20looking%20for%20a%20villa" target="_blank" class="btn-cta" style="background: #112A52; color: white; box-shadow: 0 4px 16px rgba(17, 42, 82, 0.2);">
+                    View All Villas
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESTINATIONS SECTION -->
+    <section id="destinations" class="py-20 md:py-28 bg-albatre relative noise-bg">
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <div class="section-divider mx-auto mb-6"></div>
+                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-abyssal tracking-heading mb-4">Destinations</h2>
+                <p class="font-body text-abyssal/60 text-base md:text-lg max-w-2xl mx-auto body-text font-light">Explore our curated selection of the world's most exclusive destinations</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 fade-in">
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Marrakech" target="_blank" class="dest-card img-zoom card-lift aspect-[3/4] md:aspect-[4/5]">
+                    <img src="images/Bali-9-edited-2.jpg" alt="Marrakech" class="w-full h-full object-cover">
+                    <div class="dest-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5 md:p-6 z-10">
+                        <p class="font-body text-menthe text-xs uppercase tracking-wider font-medium mb-1">Morocco</p>
+                        <h3 class="font-display text-white text-xl md:text-2xl">Marrakech</h3>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Monaco" target="_blank" class="dest-card img-zoom card-lift aspect-[3/4] md:aspect-[4/5]">
+                    <img src="images/11.jpg" alt="Monaco" class="w-full h-full object-cover">
+                    <div class="dest-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5 md:p-6 z-10">
+                        <p class="font-body text-menthe text-xs uppercase tracking-wider font-medium mb-1">French Riviera</p>
+                        <h3 class="font-display text-white text-xl md:text-2xl">Monaco</h3>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Ibiza" target="_blank" class="dest-card img-zoom card-lift aspect-[3/4] md:aspect-[4/5]">
+                    <img src="images/ibizaa.jpg" alt="Ibiza" class="w-full h-full object-cover">
+                    <div class="dest-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5 md:p-6 z-10">
+                        <p class="font-body text-menthe text-xs uppercase tracking-wider font-medium mb-1">Spain</p>
+                        <h3 class="font-display text-white text-xl md:text-2xl">Ibiza</h3>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Marbella" target="_blank" class="dest-card img-zoom card-lift aspect-[3/4] md:aspect-[4/5]">
+                    <img src="images/Marbella-scaled.jpg" alt="Marbella" class="w-full h-full object-cover">
+                    <div class="dest-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5 md:p-6 z-10">
+                        <p class="font-body text-menthe text-xs uppercase tracking-wider font-medium mb-1">Spain</p>
+                        <h3 class="font-display text-white text-xl md:text-2xl">Marbella</h3>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20London" target="_blank" class="dest-card img-zoom card-lift aspect-[3/4] md:aspect-[4/5]">
+                    <img src="images/London-Web.jpg" alt="London" class="w-full h-full object-cover">
+                    <div class="dest-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5 md:p-6 z-10">
+                        <p class="font-body text-menthe text-xs uppercase tracking-wider font-medium mb-1">United Kingdom</p>
+                        <h3 class="font-display text-white text-xl md:text-2xl">London</h3>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Paris" target="_blank" class="dest-card img-zoom card-lift aspect-[3/4] md:aspect-[4/5]">
+                    <img src="images/Paris-Web--e1732875669704.jpg" alt="Paris" class="w-full h-full object-cover">
+                    <div class="dest-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5 md:p-6 z-10">
+                        <p class="font-body text-menthe text-xs uppercase tracking-wider font-medium mb-1">France</p>
+                        <h3 class="font-display text-white text-xl md:text-2xl">Paris</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENTS SECTION -->
+    <section id="events" class="relative py-20 md:py-28 bg-abyssal overflow-hidden">
+        <!-- Background decorative elements -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-menthe rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-0 left-0 w-80 h-80 bg-menthe rounded-full blur-[100px]"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <div class="section-divider mx-auto mb-6"></div>
+                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-white tracking-heading mb-4">Exclusive Event Access</h2>
+                <p class="font-body text-white/60 text-base md:text-lg max-w-2xl mx-auto body-text font-light">VIP hospitality packages for the world's most sought-after events</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 fade-in">
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Sporting%20Events" target="_blank" class="group bg-white/5 border border-white/10 rounded-2xl p-8 transition-colors duration-300 hover:bg-white/10 hover:border-menthe/30 card-lift">
+                    <div class="w-12 h-12 bg-menthe/10 rounded-xl flex items-center justify-center mb-6">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93E2D8" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl text-white mb-3 group-hover:text-menthe transition-colors duration-300">Sporting Events</h3>
+                    <p class="font-body text-white/50 text-sm body-text">F1, Tennis, Premier League, Champions League, Golf, NBA, UFC & more</p>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Concerts" target="_blank" class="group bg-white/5 border border-white/10 rounded-2xl p-8 transition-colors duration-300 hover:bg-white/10 hover:border-menthe/30 card-lift">
+                    <div class="w-12 h-12 bg-menthe/10 rounded-xl flex items-center justify-center mb-6">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93E2D8" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl text-white mb-3 group-hover:text-menthe transition-colors duration-300">Concerts</h3>
+                    <p class="font-body text-white/50 text-sm body-text">Coldplay, Beyonce, The Weeknd, Ariana Grande, Tame Impala & more</p>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Red%20Carpet%20Events" target="_blank" class="group bg-white/5 border border-white/10 rounded-2xl p-8 transition-colors duration-300 hover:bg-white/10 hover:border-menthe/30 card-lift">
+                    <div class="w-12 h-12 bg-menthe/10 rounded-xl flex items-center justify-center mb-6">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93E2D8" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl text-white mb-3 group-hover:text-menthe transition-colors duration-300">Red Carpet</h3>
+                    <p class="font-body text-white/50 text-sm body-text">Fashion Week, Cannes Film Festival, Oscars, Met Gala & more</p>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Festivals" target="_blank" class="group bg-white/5 border border-white/10 rounded-2xl p-8 transition-colors duration-300 hover:bg-white/10 hover:border-menthe/30 card-lift">
+                    <div class="w-12 h-12 bg-menthe/10 rounded-xl flex items-center justify-center mb-6">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93E2D8" stroke-width="1.5"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl text-white mb-3 group-hover:text-menthe transition-colors duration-300">Festivals</h3>
+                    <p class="font-body text-white/50 text-sm body-text">Tomorrowland, Glastonbury, Rolling Loud, Burning Man & more</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- YACHTS SECTION -->
+    <section id="yachts" class="py-20 md:py-28 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 fade-in">
+                <div>
+                    <div class="section-divider mb-6"></div>
+                    <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-abyssal tracking-heading mb-4">Yacht Charters</h2>
+                    <p class="font-body text-abyssal/60 text-base md:text-lg max-w-xl body-text font-light">Sail the Mediterranean in style aboard our curated fleet</p>
+                </div>
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Yacht%20Charters" target="_blank" class="btn-cta mt-6 md:mt-0" style="background: #112A52; color: white; box-shadow: 0 4px 16px rgba(17, 42, 82, 0.2);">
+                    Explore Fleet
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 fade-in">
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20a%20yacht%20in%20Saint%20Tropez" target="_blank" class="villa-card card-lift group">
+                    <div class="img-zoom aspect-[4/3]">
+                        <img src="images/boat.jpg" alt="Yacht Charter" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <p class="font-body text-menthe-dark text-xs uppercase tracking-wider font-semibold mb-1">Saint Tropez</p>
+                        <h4 class="font-display text-lg text-abyssal group-hover:text-menthe-dark transition-colors duration-300">Day & Week Charters</h4>
+                        <p class="font-body text-abyssal/50 text-sm mt-2">From motor yachts to sailing vessels</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20a%20yacht%20in%20Ibiza" target="_blank" class="villa-card card-lift group">
+                    <div class="img-zoom aspect-[4/3]">
+                        <img src="images/1-3-768x616.jpg" alt="Yacht Charter Ibiza" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <p class="font-body text-menthe-dark text-xs uppercase tracking-wider font-semibold mb-1">Ibiza & Balearics</p>
+                        <h4 class="font-display text-lg text-abyssal group-hover:text-menthe-dark transition-colors duration-300">Island Hopping</h4>
+                        <p class="font-body text-abyssal/50 text-sm mt-2">Explore the Mediterranean coastline</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20a%20yacht%20in%20Monaco" target="_blank" class="villa-card card-lift group">
+                    <div class="img-zoom aspect-[4/3]">
+                        <img src="images/20375061-2-e1732882858373.jpg" alt="Yacht Charter Monaco" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <p class="font-body text-menthe-dark text-xs uppercase tracking-wider font-semibold mb-1">French Riviera</p>
+                        <h4 class="font-display text-lg text-abyssal group-hover:text-menthe-dark transition-colors duration-300">Luxury Cruises</h4>
+                        <p class="font-body text-abyssal/50 text-sm mt-2">Monaco, Cannes & beyond</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRANSPORTATION SECTION -->
+    <section id="transport" class="py-20 md:py-28 bg-albatre relative noise-bg">
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <div class="section-divider mx-auto mb-6"></div>
+                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-abyssal tracking-heading mb-4">Transportation</h2>
+                <p class="font-body text-abyssal/60 text-base md:text-lg max-w-2xl mx-auto body-text font-light">Seamless transfers and luxury transportation worldwide</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 fade-in">
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Chauffeur%20Services" target="_blank" class="transport-card card-lift">
+                    <img src="images/Chauffer-Web.jpg" alt="Chauffeur Services" class="w-full h-full object-cover">
+                    <div class="transport-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="font-display text-white text-xl mb-2">Chauffeurs</h3>
+                        <p class="font-body text-white/60 text-sm body-text">Premium vehicle fleet with professional drivers</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Helicopter%20Transfers" target="_blank" class="transport-card card-lift">
+                    <img src="images/Private-Jet-web.jpg" alt="Helicopter Transfers" class="w-full h-full object-cover">
+                    <div class="transport-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="font-display text-white text-xl mb-2">Helicopters</h3>
+                        <p class="font-body text-white/60 text-sm body-text">Transfers and scenic tours</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Private%20Jet%20Charter" target="_blank" class="transport-card card-lift">
+                    <img src="images/Private-jet-charters-web-.jpg" alt="Private Jet Charter" class="w-full h-full object-cover">
+                    <div class="transport-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="font-display text-white text-xl mb-2">Private Jets</h3>
+                        <p class="font-body text-white/60 text-sm body-text">Charter flights worldwide</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/447488864818?text=I'm%20interested%20in%20Luxury%20Car%20Rental" target="_blank" class="transport-card card-lift">
+                    <img src="images/luxury-car-rental-service-in-dubai.jpg" alt="Luxury Car Rental" class="w-full h-full object-cover">
+                    <div class="transport-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <h3 class="font-display text-white text-xl mb-2">Luxury Cars</h3>
+                        <p class="font-body text-white/60 text-sm body-text">Sports cars and premium rentals</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT / WHY CIRCLE SECTION -->
+    <section id="about" class="py-20 md:py-28 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center fade-in">
+                <div>
+                    <div class="section-divider mb-6"></div>
+                    <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-abyssal tracking-heading mb-6">
+                        The Freedom of a<br>
+                        <span class="italic" style="color: #93E2D8;">Tailor-Made</span> Stay
+                    </h2>
+                    <p class="font-body text-abyssal/70 text-base body-text mb-8 font-light">
+                        Book your luxury experience with Circle and reclaim your time. We've assembled the finest accommodation, transportation, and lifestyle services to deliver exceptional value with a personal touch. Our team of local experts provides invaluable guidance throughout your journey.
+                    </p>
+
+                    <div class="space-y-6 mb-10">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-menthe/15 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93E2D8" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-lg text-abyssal mb-1">Selected Luxury Accommodation</h4>
+                                <p class="font-body text-abyssal/60 text-sm body-text">Handpicked villas, hotels, and yachts combining luxury design with personalised services.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-menthe/15 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93E2D8" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-lg text-abyssal mb-1">Experts at Your Service</h4>
+                                <p class="font-body text-abyssal/60 text-sm body-text">Trust our experts to organise a tailor-made experience that exceeds your expectations.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-menthe/15 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93E2D8" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-lg text-abyssal mb-1">7/7 Concierge Service</h4>
+                                <p class="font-body text-abyssal/60 text-sm body-text">Access our concierge team 7 days a week for the duration of your experience.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/447488864818" target="_blank" class="btn-cta">
+                        Get in Touch
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+                <div class="relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <div class="rounded-2xl overflow-hidden img-zoom">
+                                <img src="images/LUX-travel-2.jpg" alt="Luxury experience" class="w-full aspect-[3/4] object-cover">
+                            </div>
+                            <div class="rounded-2xl overflow-hidden img-zoom">
+                                <img src="images/life-style-and-management-2.jpg" alt="Lifestyle" class="w-full aspect-square object-cover">
+                            </div>
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <div class="rounded-2xl overflow-hidden img-zoom">
+                                <img src="images/LUX-travel-3.jpg" alt="Travel" class="w-full aspect-square object-cover">
+                            </div>
+                            <div class="rounded-2xl overflow-hidden img-zoom">
+                                <img src="images/LUX-travel-4-1.jpg" alt="Luxury" class="w-full aspect-[3/4] object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative circle -->
+                    <div class="absolute -bottom-8 -left-8 w-32 h-32 border-2 border-menthe/20 rounded-full"></div>
+                    <div class="absolute -top-8 -right-8 w-24 h-24 bg-menthe/10 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="relative py-20 md:py-28 bg-abyssal overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="images/Lux-Travel-Inside-Banner-.jpg" alt="" class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-r from-abyssal via-abyssal/90 to-abyssal/70"></div>
+        </div>
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px]">
+                <img src="Logo 2 Transp.png" alt="" class="w-full h-full object-contain opacity-10" style="filter: brightness(0) invert(1);">
+            </div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center fade-in">
+            <h2 class="font-display text-3xl md:text-4xl lg:text-5xl text-white tracking-heading mb-6">
+                Ready to Experience<br><span class="italic" style="color: #93E2D8;">L'Art de Vivre</span> ?
+            </h2>
+            <p class="font-body text-white/70 text-base md:text-lg max-w-xl mx-auto body-text mb-10 font-light">
+                Contact our team to start planning your bespoke luxury experience. Available 7 days a week.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/447488864818" target="_blank" class="btn-cta" style="font-size: 15px; padding: 16px 36px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    WhatsApp Us
+                </a>
+                <a href="https://instagram.com/oncircle" target="_blank" class="btn-outline" style="font-size: 15px; padding: 16px 36px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                    @oncircle
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-abyssal-dark py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div class="lg:col-span-1">
+                    <img src="Logo 2 Transp.png" alt="Circle" class="h-10 mb-6" style="filter: brightness(0) invert(1);">
+                    <p class="font-body text-white/50 text-sm body-text mb-6">Luxury concierge and travel services. Bespoke experiences crafted for the discerning traveller.</p>
+                    <div class="flex gap-4">
+                        <a href="https://instagram.com/oncircle" target="_blank" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center transition-colors duration-300 hover:bg-menthe/20" aria-label="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93E2D8" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="#93E2D8" stroke="none"/></svg>
+                        </a>
+                        <a href="https://wa.me/447488864818" target="_blank" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center transition-colors duration-300 hover:bg-menthe/20" aria-label="WhatsApp">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#93E2D8"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="font-display text-white text-lg mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#villas" class="font-body text-white/50 text-sm hover:text-menthe transition-colors duration-300">Villa Rentals</a></li>
+                        <li><a href="#yachts" class="font-body text-white/50 text-sm hover:text-menthe transition-colors duration-300">Yacht Charters</a></li>
+                        <li><a href="#transport" class="font-body text-white/50 text-sm hover:text-menthe transition-colors duration-300">Private Jets</a></li>
+                        <li><a href="#transport" class="font-body text-white/50 text-sm hover:text-menthe transition-colors duration-300">Helicopter Transfers</a></li>
+                        <li><a href="#transport" class="font-body text-white/50 text-sm hover:text-menthe transition-colors duration-300">Chauffeur Services</a></li>
+                        <li><a href="#events" class="font-body text-white/50 text-sm hover:text-menthe transition-colors duration-300">Event Access</a></li>
+                    </ul>
+                </div>
+
+                <!-- Destinations -->
+                <div>
+                    <h4 class="font-display text-white text-lg mb-6">Destinations</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#destinations" class="font-body text-white/50 text-sm hover:text-menthe transition-colors duration-300">Marrakech</a></li>
+                        <li><a href="#destinations" class="font-body text-white/50 text-sm hover:text-menthe transition-colors duration-300">Monaco</a></li>
+                        <li><a href="#destinations" class="font-body text-white/50 text-sm hover:text-menthe transition-colors duration-300">Ibiza</a></li>
+                        <li><a href="#destinations" class="font-body text-white/50 text-sm hover:text-menthe transition-colors duration-300">Marbella</a></li>
+                        <li><a href="#destinations" class="font-body text-white/50 text-sm hover:text-menthe transition-colors duration-300">London</a></li>
+                        <li><a href="#destinations" class="font-body text-white/50 text-sm hover:text-menthe transition-colors duration-300">Paris</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-display text-white text-lg mb-6">Contact</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="https://wa.me/447488864818" target="_blank" class="font-body text-white/50 text-sm hover:text-menthe transition-colors duration-300 flex items-center gap-2">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+                                +44 7488 864818
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://instagram.com/oncircle" target="_blank" class="font-body text-white/50 text-sm hover:text-menthe transition-colors duration-300 flex items-center gap-2">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/></svg>
+                                @oncircle
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="font-body text-white/30 text-xs">&copy; 2026 Circle Concierge. All Rights Reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="font-body text-white/30 text-xs hover:text-white/60 transition-colors duration-300">Terms & Conditions</a>
+                    <a href="#" class="font-body text-white/30 text-xs hover:text-white/60 transition-colors duration-300">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <a href="https://wa.me/447488864818" target="_blank" class="whatsapp-float" aria-label="Contact us on WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const logo = document.querySelector('.nav-logo');
+        const burgerLines = document.querySelectorAll('.burger-line');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+                logo.style.filter = 'none';
+                burgerLines.forEach(l => l.style.background = '#112A52');
+            } else {
+                navbar.classList.remove('scrolled');
+                logo.style.filter = 'brightness(0) invert(1)';
+                burgerLines.forEach(l => l.style.background = 'white');
+            }
+        });
+
+        // Mobile menu toggle
+        let menuOpen = false;
+        function toggleMenu() {
+            menuOpen = !menuOpen;
+            document.getElementById('mobileMenu').classList.toggle('active');
+            document.body.style.overflow = menuOpen ? 'hidden' : '';
+        }
+
+        // Fade-in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Trigger hero fade-ins immediately
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.hero-section .fade-in').forEach(el => {
+                setTimeout(() => el.classList.add('visible'), 200);
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

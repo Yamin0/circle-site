@@ -1,0 +1,22 @@
+# Exclude the full scraped site (too large)
+mahosp/
+
+# Brand assets originals (not needed for deployment)
+Charte Graphique Circle.png
+Maho.png
+maho.md
+Logo 1.png
+Logo Transparent.png
+Logo 3 Transp.png
+Logo 4 Transp.png
+Logo.png
+
+# Dev files
+.claude/
+CLAUDE.md
+node_modules/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
